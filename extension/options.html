@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Guardian Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Focus Guardian</h1>
+          <span>Extension Settings</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="options-main">
+      <!-- Intervention Settings -->
+      <section class="settings-section">
+        <h2>Intervention Settings</h2>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="intervention-delay">Default Intervention Delay</label>
+            <p>How many seconds before intervention buttons become active</p>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="intervention-delay" min="3" max="15" value="5">
+            <span class="range-value" id="delay-value">5s</span>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="strict-mode">Strict Mode</label>
+            <p>Redirect to intervention page instead of overlay</p>
+          </div>
+          <div class="setting-control">
+            <button class="toggle-switch" id="strict-mode-toggle">
+              <span class="toggle-knob"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="breathing-exercise">Show Breathing Exercise</label>
+            <p>Display breathing animation during interventions</p>
+          </div>
+          <div class="setting-control">
+            <button class="toggle-switch active" id="breathing-toggle">
+              <span class="toggle-knob"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notification Settings -->
+      <section class="settings-section">
+        <h2>Notifications</h2>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="notifications">Enable Notifications</label>
+            <p>Receive notifications for milestones and focus sessions</p>
+          </div>
+          <div class="setting-control">
+            <button class="toggle-switch active" id="notifications-toggle">
+              <span class="toggle-knob"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blocked Sites -->
+      <section class="settings-section">
+        <h2>Blocked Sites</h2>
+        <p class="section-description">Manage your list of distracting websites</p>
+        
+        <div class="sites-input-group">
+          <input type="text" id="new-site-input" placeholder="Enter domain (e.g., facebook.com)">
+          <button class="add-btn" id="add-site-btn">Add Site</button>
+        </div>
+
+        <div class="sites-list" id="sites-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="settings-section">
+        <h2>Data Management</h2>
+        
+        <div class="button-group">
+          <button class="action-btn secondary" id="export-data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export Data
+          </button>
+          <button class="action-btn danger" id="reset-stats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            Reset Daily Stats
+          </button>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="settings-section about">
+        <h2>About</h2>
+        <p>Focus Guardian v1.0.0</p>
+        <p>A behavioral intervention system for intentional browsing.</p>
+        <div class="links">
+          <a href="#" id="dashboard-link">Open Dashboard</a>
+          <a href="#" id="privacy-link">Privacy Policy</a>
+          <a href="#" id="support-link">Support</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="options-footer">
+      <p>Changes are saved automatically</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
